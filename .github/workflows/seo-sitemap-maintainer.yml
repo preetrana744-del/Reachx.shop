@@ -37,7 +37,7 @@ jobs:
           import subprocess
 
           BASE = "https://reachx.shop/"
-          pages = sorted([*Path(".").glob("*.html"), *Path("blog").glob("*.html")], key=lambda p: (p.as_posix() != "index.html", p.as_posix()))
+          pages = sorted([p for p in [*Path(".").glob("*.html"), *Path("blog").glob("*.html")] if p.name != "404.html"], key=lambda p: (p.as_posix() != "index.html", p.as_posix()))
 
           def last_modified(path):
               try:

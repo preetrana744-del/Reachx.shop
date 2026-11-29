@@ -2,7 +2,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 import json,re,xml.etree.ElementTree as ET
-R=Path(__file__).resolve().parents[1]; errors=[];titles=set(); pages=list(R.glob('*.html'))+list((R/'blog').glob('*.html'));urls={n.text for n in ET.parse(R/'sitemap.xml').iter() if n.tag.endswith('}loc')}
+R=Path(__file__).resolve().parents[1]; errors=[];titles=set(); pages=[x for x in list(R.glob('*.html'))+list((R/'blog').glob('*.html')) if x.name!='404.html'];urls={n.text for n in ET.parse(R/'sitemap.xml').iter() if n.tag.endswith('}loc')}
 class Links(HTMLParser):
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)

@@ -81,7 +81,7 @@ jobs:
               elif isinstance(value, list):
                   for v in value: yield from objects(v)
 
-          pages = sorted([*Path(".").glob("*.html"), *Path("blog").glob("*.html")])
+          pages = sorted(p for p in [*Path(".").glob("*.html"), *Path("blog").glob("*.html")] if p.name != "404.html")
           for path in pages:
               html = path.read_text(encoding="utf-8", errors="ignore")
               title = re.search(r"<title>\s*([^<]+)\s*</title>", html, re.I|re.S)

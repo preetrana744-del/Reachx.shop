@@ -14,7 +14,7 @@
    pending=true;button.disabled=true;button.textContent="Sending…";status.dataset.state="pending";status.textContent="Saving your enquiry…";
    const fields=new FormData(form);
    if(!requestId)requestId=crypto.randomUUID();
-   const payload={request_id:requestId,name:fields.get("name"),email:fields.get("email"),business:fields.get("business")||"",needs:fields.get("needs"),website_check:fields.get("website_check")||"",source:form.id==="queryForm"?"homepage":"contact"};
+   const payload={request_id:requestId,name:fields.get("name"),email:fields.get("email"),business:fields.get("business")||"",needs:(fields.get("found_via")?"[Found us via: "+fields.get("found_via")+"] ":"")+fields.get("needs"),website_check:fields.get("website_check")||"",source:form.id==="queryForm"?"homepage":"contact"};
    try{
     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":publicAnonKey,"Authorization":"Bearer "+publicAnonKey},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
     const result=await response.json();

@@ -55,7 +55,7 @@ jobs:
               except Exception as e:
                   errors.append(f"sitemap.xml is invalid XML: {e}")
 
-          for path in sorted([*Path(".").glob("*.html"), *Path("blog").glob("*.html")]):
+          for path in sorted(p for p in [*Path(".").glob("*.html"), *Path("blog").glob("*.html")] if p.name != "404.html"):
               html = path.read_text(encoding="utf-8", errors="ignore")
               low = html.lower()
 
