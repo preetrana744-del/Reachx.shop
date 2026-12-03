@@ -308,7 +308,29 @@ PAGES = [
            ("Für welche Unternehmen ist das geeignet?", "Für Cafés, Restaurants, Friseursalons, Barbershops, Fitnessstudios, Boutiquen und andere lokale Unternehmen in Berlin, die von mehr Menschen entdeckt und besucht werden möchten."),
            ("Schreiben Sie die Captions auf Deutsch?", "Ja. Wir schreiben Captions auf Deutsch und Englisch, und Sie geben jeden Beitrag frei, bevor er veröffentlicht wird."),
            ("Garantieren Sie Follower oder Umsatz?", "Nein. Wir planen und produzieren regelmäßig lokale Inhalte und messen die Ergebnisse, versprechen aber keine bestimmten Followerzahlen, Reichweiten oder Umsätze.")]),
+ dict(slug="website-accessibility-ada-wcag.html", lang="en", locale="en_US", crumb="Accessibility",
+      alts=[("en", "website-accessibility-ada-wcag.html"), ("x-default", "website-accessibility-ada-wcag.html")],
+      title="Website Accessibility Audit &amp; Fixes (ADA, WCAG 2.2 AA) | ReachX.shop",
+      desc="Accessibility audits and code-level fixes for Shopify, WordPress and custom sites. WCAG 2.2 AA, accessibility statement and monitoring. From $499.",
+      service="Website accessibility audit and remediation", stype="Website accessibility remediation",
+      area={"@type": "Country", "name": "United States"},
+      eyebrow="REACH X · ACCESSIBILITY", h1="Website accessibility audits and fixes for small businesses",
+      intro="ReachX finds and fixes the accessibility problems that stop people using screen readers, keyboards or zoom from using your website. We work on Shopify, WordPress and custom sites, fix the actual code, and give you a written report of what changed.",
+      copy=[("Why it matters", "<p>Thousands of US businesses receive accessibility demand letters and lawsuits every year, and small online stores are frequent targets. An accessible site also works better for every customer: clearer forms, readable text and pages that work on any device.</p>"),
+            ("Real fixes, not a widget", "<p>Overlay widgets do not make a website accessible on their own. We fix the underlying code: alt text, colour contrast, headings, labels, keyboard navigation and focus states. We test against WCAG 2.2 AA with automated tools and manual checks. No honest provider can promise that a business will never be sued, and we do not.</p>")],
+      cards=[("Quick Fix: $499", "Automated and manual scan of up to 5 key pages, with the critical issues fixed in your theme or code and a short report."),
+             ("Full Audit + Fix: $999", "Audit of your main templates (home, collection, product, cart, contact), with fixes applied, an accessibility statement and a before-and-after report."),
+             ("Monitoring: $49 per month", "A monthly re-scan, fixes for new issues on pages you add, and an updated report you can keep on file."),
+             ("Platforms", "Shopify, WordPress, WooCommerce, Wix and custom HTML. We need theme or admin access to apply fixes.")],
+      steps=STEPS_EN,
+      price="<p>Accessibility work is a separate, one-off service: <strong>$499 Quick Fix</strong> or <strong>$999 Full Audit + Fix</strong>, with optional <strong>$49 per month</strong> monitoring. It is billed in US dollars and paid through Wise.</p><p>To get started, <a href=\"/collaborate.html\">send us your website address</a> and we will reply within 24 hours.</p>",
+      labels=EN_LABELS,
+      faq=[("Will this make my website ADA compliant?", "We fix the issues we find against WCAG 2.2 AA, the standard courts and regulators usually refer to, and document the work. Accessibility is ongoing, so we cannot certify that a site is permanently compliant or guarantee you will never receive a claim."),
+           ("Do you use an accessibility widget?", "No. We change your theme and content directly. Widgets alone do not fix the underlying problems."),
+           ("How long does it take?", "A Quick Fix usually takes 3 to 5 working days, and a Full Audit + Fix 7 to 10 working days, depending on the size of the site."),
+           ("Is this legal advice?", "No. We are a web development agency. If you have received a demand letter, speak to a lawyer, and we can carry out the technical fixes.")]),
 ]
+
 
 if __name__ == "__main__":
     for p in PAGES:
