@@ -1963,7 +1963,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #866019;outline-offset:4p
               <div>
                 <div class="wisePaymentNote">
                   <strong>Pay directly through Wise.</strong><br>
-                  You do not need the Wise app installed on this device. On a MacBook, laptop, iPad or desktop, simply scan the QR code with your phone camera. The QR code automatically matches the exact plan and billing period you selected.
+                  Scan the QR code with your phone camera or tap the button, then enter the <strong>total shown above</strong> as the amount. No Wise account is needed. Cards and bank transfers are accepted.
                 </div>
                 <div class="checkoutActions wisePayButton">
                   <button class="btn primary" id="payWithWise" type="button">Open Wise payment →</button>
@@ -1971,7 +1971,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #866019;outline-offset:4p
                 </div>
               </div>
               <div class="wiseQrWrap">
-                <img class="wiseQr" id="wiseQr" alt="QR code for the selected Wise payment" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+                <img class="wiseQr" id="wiseQr" alt="ReachX Wise payment QR code" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
               </div>
             </div>
           </div>
@@ -1983,7 +1983,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #866019;outline-offset:4p
             <div class="summaryRow"><span>Billing</span><strong id="paymentBilling">—</strong></div>
             <div class="summaryRow"><span>Total</span><strong id="paymentPrice">—</strong></div>
           </div>
-          <div class="checkoutNote">The QR code and Wise button both use the payment link assigned to this exact plan and billing period.</div>
+          <div class="checkoutNote">Please pay the exact total shown here. We confirm your payment by email within 24 hours.</div>
         </aside>
       </div>
     </section>
@@ -2450,23 +2450,15 @@ document.getElementById('checkoutBack1')?.addEventListener('click',()=>showCheck
 document.getElementById('checkoutToPayment')?.addEventListener('click',()=>showCheckoutStep(3));
 document.getElementById('checkoutBack2')?.addEventListener('click',()=>showCheckoutStep(2));
 
-const wiseLinks={
-  Basic:{'1':'https://wise.com/pay/r/paqVfyB4jbcnZqE','3':'https://wise.com/pay/r/dWUCy4gSA8iR8Zw'},
-  Pro:{'1':'https://wise.com/pay/r/1lisoZGObDUgzvk','3':'https://wise.com/pay/r/iLJjKHAc7H0RVZ0'},
-  Advanced:{'1':'https://wise.com/pay/r/27SnVuPnSV-o0VE','3':'https://wise.com/pay/r/4DAb3EFhZgjMbrs'}
-};
-const wiseQr={
-  Basic:{'1':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAChUlEQVR4nO2by23jMBBA36wI5EgBLsCl0B1sTSkpHYilpIAA4jEAhdkDSUkOkDhBHEVazBxkfd5hgMH8aVG+IvHPl3Aw3njjjTfeeOPf46WKgygiwCREEZFLat8uG+pj/L14V37CAJBOAF0GQMJ4ypDa4zb6GP8zfGoeGjQjl+Qgnl+LUYtjb6uP8T/Ex34SYt8p4dkhl9/Wx/h7853qAIDXdver+hj/Db4FXq9AAsFPTvEvojA5BViPQPamv/E3RFV1NmCnhPHNpX0LqqrD3vQ3/mMp/rt4qM5VVb3z1wPMvelv/A0p/hs0owNdNWbQTH3nc0GKmP8ejG/2HXlr0KW+0sGrWnw+JN/icwJIJ5UwTvVTeJISuAWkhfC96W/8DVnqKx2Kw9bSSnWckbFy5r/H5KstkwOYBHxG5Nxycjxn5LKhPsbfi29+ybrSqrkWKEnY6qvD8rNVa5G1rq/mSD2A9b/H5Jv/+rzKv+3SUu/SJJl9D8bPzW2muukIQFfeQTGt2fd/4H1GH/tO25LwQXVIDmLfqVy218f4b/Ol/5XwdFJIDwr+RTT2I6Vqxr84CePU9hB709/4j2WeP78K+BEJ43pfpDBd8XvT3/gbsuqKKPPnbh5XtsVSGXdY/j0gv14eLJ0Svl3mxsn6o0PyNf/Wpy5rFIDkssa/AOmUwWdn8+dD8qv5hurYKfjaFVXXXYK0+e+B+XZ+sjRE4flB9bGnHoeu2XlLfYy/D3+1/51P5ayKrHHNmf8ejXdvnjWec22QYg/gFYEuSzkCvzf9jf8c385qLKee6/4oOQj6KvVxr/ob/44s+31KVNa2ZJjnz+XgjsXnI/Ji/+823njjjTfe+M35f/jg8BSY+jlXAAAAAElFTkSuQmCC','3':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACqUlEQVR4nO2aTWrkMBCFvxoZemlDDpCjyDeYI+VMuYF1lBxgwFoGbN4sJLnzw4QJ4/a0obQwdutbPFCX9KpUJr4z0o9v4eC8884777zzzv+Jtzo66ucAJDOzMbe58UA9zu/MR0nSDDYCxHk14gyaCJIkvedvrcf5nflcI1RTNoN8kY39go3ANbDvV7/zf8mnIUgTALn7OHkC/c6/Gx+X0KIA+lcDQORj9Ti/L9/WtxeQQQAWnweUBrD4XH87SI/zN+GTmZkNYGPZlYPsaQ4C1mKfj9Xj/E58id9rhIq8GmkIKD0u1MA+To/zt+BtzB3X0JVmapJUZlk9fs/J1/hNQwD6BQNM1V8FkQyUhlkWpyP0OL8vTy1e9AuagJoa9ZKm8lggztQSyHRv+p3/elT/HJ8vaqnRjMVp7UQ2RL4IWDodo8f52/HJOmzM1Svbk5Y2MbTC5V3rd/7z2Oobqyn9/GUiPyykYZYlC2q2anu7N/3Ofz02fwUWXy6C/tUUX7qFOIHIgwnW9j+4N/3Ofz3KulmcHxZggeKaR0zJ3ifGh+hxfl+++GdpDqp3gTPUR7sVrCba/fOZ+dXKrUIagihBPEB5qyb6UD3O78jb2EuU8xeglCZzB/SvZk969frVOfm6P0+9JGlp27VauUMzlOqHfH8+IV+P2Thvt/q9WkNO37pyYlt1X9+z8VvAbqtK2KqSQcSy+ri/Oidf86P6FRbBaioncV6NUu54XDz/PTW/9U+W1rrSHzuEcvHwH/Q4vzPf+ifNhs1VQWnsKPvzsXqcvw2vqVz9rrWhPWrLlP6LHuf/jf/UPwkdVrtyVisGOj0Kv184Jd/yo2uRslepVJajt5poz39Pyr8pMwNB7awNb/NfvP58Vv5z/2T70LsJrz8777zzzjvv/H78b0fTjxALW+BQAAAAAElFTkSuQmCC'},
-  Pro:{'1':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACj0lEQVR4nO2bQW7bMBBF35QGvJRu0KNQNwtypN5AOkpvQC0DSPhdcGg5BYwkqO1IxXAhW9RbfGDA0SdnZOIrY/rxJRyCDz744IMPPvhbvPk41X9M/eq3w9yeDU/UE/yd+SxJKqCxW7CXkqSxezMgSZL0nn+0nuDvxJ/8d+4h//IbARicEDMYpOVJeoJ/LG8DSUx2QpJkwzfrCf7u/GrkstYXrsbv1xP8P/AtP3cCZoD5LCAtxtzXTH19BLI3/cF/ip/MzKwHcgEb6mySDazVPj9XT/B34uv6vV6hnVspTT3mC/t5eoK/L19tFFkSuQCQpJEkjd1lV9Q5onFv+oP/YNTd7UgSWQt+KQAkkUvyIEd8j8jX/Gywmph7n5160DQAdMtlO/wMPcE/hM8lyeznQkvNCzW0rz0w9Wv4q2PyF3+1IOazmAYQJBldg3JZmwXbm/7gP8Ob2QmoB84A88kv+XcrPAxP1BP8vXj3z9Uhl6S6P8paqHOQ/BL+6oi8+2eVayftlaRaOlqQqrGO+B6Pb+sX3wZdBXkzWR7kiO/x+Et+XtgC6scdbWFvcxHfo/EX/7zWgi+QZJNdgFp4OCv2v4fm57MfSOayWrVWk50AVrNhM9Z71R/8jbHlZz+V7Nw6e7oG4vz5uHzzz23UubE+S9rexBHfA/Nb/2RbqwtSWa0ecnimfp6e4O/MX/VPArWJY+qhWec38wc71R/8reH130ItMpCLB7meatTRxf73P+H12ifZiySz3ov8Ukmtk3Lv+oP/gM96q98vSK2Jkin6r47Od9K7Xtgkpt7TtQ3bTmmv+oO/Ma4/PtmadIqXFrZyUrx/D8n/3T8przQs0GoOV9WH/ekPPvjggw8++CPyfwBERbXnxmQ1VwAAAABJRU5ErkJggg==','3':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACb0lEQVR4nO2aTYrjMBBGX40NWco3yFHsm4W5mXUU30BaNijULCTZzjTNpMExUU9pEez4LQqK+vtUonzn+F/fwsF444033njjjf+Kl3J6yusAeBGRKdZv04n2GH8wP6qqagCZANVwF8YAOtOpqqo+8q+2x/iD+VgiVH8PIFPsAZeQCdgC+33tN/5ZfnNt7D99bMB+4/fnbxcKLgB0ih9AiefaY/xreKeqM7X0+uEuW35W1XS2PcYfynsRERlApnhRxuWiclsuCtxz+3yuPcYfxOf8vImU6q8J/DWhfugA9yhgvpv9xj/DyxR7SkMVe1SXHkb9kPKVu8VvmzxluHWpPI2aqD+1Js9Otby+m/3GP8WPy0XzmOvlovihq2nZJeS2WP1tlM9RW0N3H786u7TqVyW6LX5b46t/A6gGyJNSOdW/s1vT9bvZb/xTfE7IrngaPwDQqUyUp3PtMf5g3n0IRJE8Cd+WPqvOWe7A+udW+Yf8rImdkjW7lHN2ebL83CCf9Q2BLuEnULj3jGFAcJ3KCso4n2GP8a/ga+imkpVngDEAufTGi9XfNvmqagSAtVcuSbrLwsde7ng3+43/xyl11dUfDevCRq2/m7pl/m2NX+O32wVxWddZt3LWV/Nva/xOv9ocWiJ507QClp9b5rf9SZ0BuS19vhPO6zr+avf7bfNjHYKBsmQHa391vj3GH8Tv++cxdEquv6EU4cxY//xj+Af9meJaou3H/hBeJqogOUeRrHT4q+23N8qztcl59F0vBMutYM7UNv82ytf9nHxK6d2NRvnY/W+r/Kf9SUhs/+nu/1PsMd5444033vj/gf8D5XPl2xeJA0YAAAAASUVORK5CYII='},
-  Advanced:{'1':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACh0lEQVR4nO2bQYrcMBBFX8WGXsowB+ij2DfIkcIcaW5gHWUOELCWAZufhSS7m2TIDLidNpQWamG9xYeiSqpStYmvjPjtSzg477zzzjvvvPMf8VZGi1kHZt1ikFpsSHVvOFCP8zvzvSRpAo2AxnQRsQONNJIk3fOP1uP8TnxbflMH/RsYtLPBYhAmrHxr5oP0OP9YXiNAPzUf5E3Prt/5+9H++Wkxxa7Ja5GO1eP8vny1bxCQwHJUnl7yZ+vf4NaVn02/85/io5mZdUD/Xk1eVku+Ph+rx/md+GzMzUMVr79MpMUg/LLi2Mfpcf4RvA2pBVJ109g1gnQR+SadWmw4UI/ze/HFf2OHKX4XBhdB+GnAYiK9qHjyIXqc35dH6wAa0U8gaV6ndUOSxmfT7/yn+GhmkvKBK7OukQ3pIkhmGsNcEuNn1e/8R6N675yrGhrDDAQJQq1ZSnL/PSdf7FvKzDPVoGW1hWu374l5G8IMpItsoFF+SRoAvXZNOX+P1OP8XnwpZvTj0oowl5s0qYObVwXWFPnZ9Dv/j1EO14kamqdto57Jfv6enNfrdYZ4lfIEjXK5stQ3vD55Uj7HZyM0gmSon5aWflxMsABBWJ4O0eP8vvxtfaPPARlywrterEt3h8fnE/K1QpUrGI2kmgSXTBjIu27fM/I3/rvdtOjvV16fPDm/9U/mEc2sFLFSSw7cR+pxfmd+6598vc5rkrQYhPlv/KP1OL8zn2qHc//e1vdfKJ4cu8P1OP8gPnaNbKiv+jdB+j/pcX5X3n5MNSrHq1TaZeXv+yflbx//Smoklark1gQdPP89Kb92aAClf+Mu/+2nkhp5fnRK3vz/3c4777zzzjt/OP8b+FrC4W+v100AAAAASUVORK5CYII=','3':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACoklEQVR4nO2bQW7bMBBF/y8FeEkBPkCOQt4gZ8qRegPpKDmAAXFpgMTvgqTqGGjaILISFcOFIEpv8YHxUJ8zNIWPjPnHh3DAeOONN954443/E882BjACYExDfQak/i7uqMf4jfkgSVoAzGOhXkZAWpwY4SRJess/Wo/xG/OpZWiLqr+26QSA5LC3HuMfw5McoCkN0MsIMH6xHuM/xw93cyGdgaAyECgU0r56jH8M7yVN9bYQgKufY0YAkvLeeozflJ9JkiPACKfqnyOcABQ2J72nHuM34uv6/KZIWSggA/PTlbp79+30G/8vPGMiMZNshnksRHg9CUhD3TMx7qjH+K345q/mEdVVvXlZqDk6MCwQ99Fj/LY8evHCCWFpF03Vbrl20dI4Td9Nv/F/GS1ucEJQBuBzM8xB7a7+BILF94B8D94CoCUxUJO4BblnsuXvEfk1f3GTsC3cPtdyZS1MW/4emfcSZp7EmE7Sy5PW+sZqnXfVY/w2/GqYy6D5+VILkgyvQ2aYnIDkMuHzoH30GL8tv8bXiXXD26vOQjpnwmdgHi976TH+QXyhJn+tpWdGFAI+A2Ep1JSsP3hQ/sY/awJQ97oTgN9b326nzV8dj1/rz3kA/GUg4HqzyC/gPf/d9Bv//uj1yQiwzQp7S6Gs1Uu3lx7jt+Xb/ncd9WHo9SuEm2e2Ph+Prxnal2GX26qczj2H0zkD/mL7o0Pzv89PAqjtJMZ0UjXRqJ3+HfUYvxF/W3+uNnlxrZdws1ybf/5f+Nrar6dyxkJNPgPzUwbjl+gx/nP8/flJhAnATCeGnycxLAVCGvqe6bvpN/790ePrBSABmukyw3JG+/SmEZifrzR/dUgeN5/ZaqO8bs5v9Gm28xvH5Gn/7zbeeOONN9743flf4hmsyLAjZzAAAAAASUVORK5CYII='}
-};
+const WISE_PAY_LINK='https://wise.com/pay/business/preetpalrana';
+const WISE_PAY_QR='/wise-pay-qr.png';
 
 function currentWiseLink(){
-  return wiseLinks[checkoutPlan.name]?.[checkoutBilling] || '';
+  return WISE_PAY_LINK;
 }
 function renderWisePayment(){
   const link=currentWiseLink();
-  const qr=wiseQr[checkoutPlan.name]?.[checkoutBilling] || '';
+  const qr=WISE_PAY_QR;
   const qrEl=document.getElementById('wiseQr');
   const amountEl=document.getElementById('wiseAmount');
   if(qrEl){qrEl.src=qr;qrEl.dataset.paymentUrl=link;}
