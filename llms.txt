@@ -4,6 +4,9 @@
 
 Canonical website: https://reachx.shop/
 
+## Founder
+- [Preet Rana](https://reachx.shop/preet-rana.html), founder of ReachX.shop
+
 ## Core services
 - [Website Development](https://reachx.shop/web-development.html)
 - [SEO & Google Visibility](https://reachx.shop/seo.html)
