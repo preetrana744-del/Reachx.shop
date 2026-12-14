@@ -1205,7 +1205,10 @@ input,select,textarea,button{
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
       "@id": "https://reachx.shop/#organization",
       "founder": {
         "@type": "Person",
@@ -1435,18 +1438,14 @@ input,select,textarea,button{
         ]
       },
       "knowsAbout": [
-        "Website Development",
-        "Social Media Marketing",
-        "Local Marketing",
-        "SEO & Google Visibility",
-        "Lead Generation",
-        "Branding & Creative Content",
-        "AI-powered Marketing Strategies",
-        "AI SEO & Generative Search Optimization",
-        "Landing Page Development",
-        "E-commerce Website Development",
-        "Website Redesign",
-        "Technical SEO"
+        "Web development",
+        "Search engine optimization",
+        "Local SEO",
+        "AI search optimization",
+        "Landing pages",
+        "E-commerce websites",
+        "Social media marketing",
+        "Lead generation"
       ],
       "alternateName": [
         "ReachX",
@@ -1468,7 +1467,8 @@ input,select,textarea,button{
         "postalCode": "10245",
         "addressLocality": "Berlin",
         "addressCountry": "DE"
-      }
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Stralauer+Allee+20+10245+Berlin"
     },
     {
       "@type": "WebSite",
